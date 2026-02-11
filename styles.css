@@ -1,0 +1,1200 @@
+/* ============================================
+   INTERACTIVE LOVE PROPOSAL - ESTILOS PRINCIPALES
+   ============================================ */
+
+:root {
+    --primary-color: #FFB6C1;
+    --secondary-color: #FFC0CB;
+    --dark-color: #D91E63;
+    --text-color: #4A0E4E;
+    --border-color: #CCCCCC;
+    --success-color: #FF1493;
+    --error-color: #F44336;
+    --transition-duration: 0.3s;
+    --border-radius: 25px;
+}
+
+/* ============================================
+   RESET Y CONFIGURACIÓN GENERAL
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', 'Courier New', sans-serif;
+    color: var(--text-color);
+    line-height: 1.8;
+    overflow-x: hidden;
+    font-size: 16px;
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(139, 0, 64, 0.85) 0%, rgba(220, 20, 60, 0.85) 50%, rgba(255, 20, 147, 0.85) 100%);
+}
+
+/* ============================================
+   FONDO ANIMADO CON MÚLTIPLES IMÁGENES
+   ============================================ */
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('https://i.pinimg.com/1200x/95/e0/a0/95e0a08c24a61bbc776f2dd1d71673cf.jpg'),
+        url('https://i.pinimg.com/736x/5b/26/a7/5b26a7d3d317e6cafece22e001047bba.jpg'),
+        url('https://i.pinimg.com/736x/26/c8/6c/26c86c7447b5420a8d853332801f5a72.jpg'),
+        url('https://images.unsplash.com/photo-1595903525041-61e9b5e50e4e?w=350&h=350&fit=crop'),
+        url('https://images.unsplash.com/photo-1517457373614-b7152f800fd1?w=300&h=300&fit=crop'),
+        url('https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=280&h=280&fit=crop'),
+        url('https://images.unsplash.com/photo-1595903525041-61e9b5e50e4e?w=320&h=320&fit=crop'),
+        url('https://images.unsplash.com/photo-1577720643272-265e434b9b8b?w=290&h=290&fit=crop');
+    background-size: 
+        300px 300px,
+        350px 350px,
+        250px 250px,
+        320px 320px,
+        300px 300px,
+        280px 280px,
+        310px 310px,
+        290px 290px;
+    background-position: 
+        0% 0%,
+        100% 0%,
+        0% 100%,
+        100% 100%,
+        50% 50%,
+        75% 25%,
+        25% 75%,
+        50% 0%;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    z-index: 0;
+    opacity: 0.7;
+    animation: backgroundShift 20s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% {
+        background-position: 
+            0% 0%,
+            100% 0%,
+            0% 100%,
+            100% 100%,
+            50% 50%,
+            75% 25%,
+            25% 75%,
+            50% 0%;
+    }
+    25% {
+        background-position: 
+            5% 5%,
+            95% 5%,
+            5% 95%,
+            95% 95%,
+            55% 55%,
+            80% 30%,
+            30% 80%,
+            55% 5%;
+    }
+    50% {
+        background-position: 
+            10% 10%,
+            90% 10%,
+            10% 90%,
+            90% 90%,
+            60% 60%,
+            70% 20%,
+            20% 70%,
+            50% 10%;
+    }
+    75% {
+        background-position: 
+            5% 5%,
+            95% 5%,
+            5% 95%,
+            95% 95%,
+            55% 55%,
+            75% 25%,
+            25% 75%,
+            50% 5%;
+    }
+}
+
+/* Capa de overlay mágica */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: magiaBrillante 8s ease-in-out infinite;
+}
+
+@keyframes magiaBrillante {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-in;
+    position: relative;
+    z-index: 1;
+}
+
+.chat-wrapper {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    max-width: 550px;
+    width: 100%;
+    animation: slideUp 0.7s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.15);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-8px) rotate(-2deg);
+    }
+    75% {
+        transform: translateX(8px) rotate(2deg);
+    }
+}
+
+@keyframes grow {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.3);
+    }
+}
+
+@keyframes bounce-down {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(500px) rotate(720deg);
+    }
+}
+
+@keyframes glow-pink {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+    }
+}
+
+/* ============================================
+   MENSAJE DE CHAT
+   ============================================ */
+
+.message-box {
+    background: rgba(255, 228, 225, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 35px;
+    animation: slideUp 0.8s ease-out 0.1s backwards;
+    border: 2px solid rgba(255, 105, 180, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.greeting {
+    font-size: 32px;
+    font-weight: bold;
+    color: #650b59;
+    margin-bottom: 15px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.heart-emoji {
+    animation: heartBeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    font-size: 28px;
+}
+
+.sender {
+    font-size: 16px;
+    color: #FFFFFF;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.question-text {
+    font-size: 18px;
+    color: #FFFFFF;
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   PREGUNTA PRINCIPAL
+   ============================================ */
+
+.main-question {
+    text-align: center;
+    margin: 35px 0;
+    animation: slideUp 0.8s ease-out 0.2s backwards;
+}
+
+.big-question {
+    font-size: 32px;
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 45px 0;
+    animation: slideUp 0.8s ease-out 0.3s backwards;
+    position: relative;
+    min-height: 70px;
+}
+
+.btn {
+    padding: 18px 32px;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: visible;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+    transform: translateY(-2px);
+}
+
+/* BOTÓN SÍ */
+.btn-yes {
+    background: linear-gradient(135deg, #FF1493, #D91E63);
+    color: white;
+    min-width: 160px;
+    animation: glow-pink 2s ease-in-out infinite;
+}
+
+.btn-yes:hover {
+    background: linear-gradient(135deg, #FF3DAE, #E51A71);
+    transform: translateY(-4px) scale(1.05);
+}
+
+.btn-yes.growing {
+    animation: grow 0.5s ease-out forwards;
+}
+
+.btn-yes.super-growing {
+    animation: grow 0.4s ease-out forwards;
+    font-size: 20px;
+    padding: 25px 40px;
+    min-width: 200px;
+}
+
+.btn-yes.mega-growing {
+    animation: grow 0.3s ease-out forwards;
+    font-size: 24px;
+    padding: 30px 50px;
+    min-width: 240px;
+}
+
+.btn-yes.dancing {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.btn-yes.active {
+    animation: heartBeat 0.6s ease-out;
+}
+
+/* BOTÓN NO */
+.btn-no {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+    color: #D91E63;
+    border: 3px solid #FF69B4;
+    min-width: 140px;
+}
+
+.btn-no:hover {
+    background: linear-gradient(135deg, #FFFFFF, rgba(255, 255, 255, 0.95));
+    border-color: #D91E63;
+    transform: translateY(-4px);
+}
+
+.btn-no:active {
+    transform: translateY(-2px);
+}
+
+.btn-no.hiding {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.btn-no.shaking {
+    animation: shake 0.4s ease-in-out;
+}
+
+.btn-no.running {
+    animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(150px);
+    }
+}
+
+/* ============================================
+   MENSAJES DE PERSUASIÓN
+   ============================================ */
+
+.persuasion-messages {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    border-left: 5px solid #FF1493;
+    animation: slideUp 0.4s ease-out;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.persuasion-text {
+    font-size: 18px;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.6;
+    animation: bounce-down 1s ease-in-out infinite;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   TEXTO DE RESPUESTA
+   ============================================ */
+
+.response-text {
+    text-align: center;
+    font-size: 20px;
+    color: #FFFFFF;
+    margin-top: 30px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-out;
+    line-height: 1.6;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.response-text.success {
+    color: #FFFFFF;
+    animation: heartBeat 0.6s ease-out;
+}
+
+/* ============================================
+   CONFETTI
+   ============================================ */
+
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #FF1493;
+    border-radius: 50%;
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+.confetti.pink {
+    background: #FF69B4;
+}
+
+.confetti.red {
+    background: #FF0000;
+}
+
+.confetti.white {
+    background: #FFFFFF;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 16px;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 600px) {
+    .chat-wrapper {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .greeting {
+        font-size: 24px;
+    }
+
+    .big-question {
+        font-size: 24px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    .buttons-container {
+        gap: 10px;
+        margin: 30px 0;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        font-size: 16px;
+        min-width: auto;
+    }
+
+    .btn-yes {
+        min-width: 130px;
+    }
+
+    .btn-no {
+        min-width: 110px;
+    }
+
+    .btn-yes.super-growing {
+        min-width: 160px;
+        font-size: 18px;
+        padding: 20px 30px;
+    }
+
+    .btn-yes.mega-growing {
+        min-width: 180px;
+        font-size: 20px;
+        padding: 24px 36px;
+    }
+
+    .persuasion-text {
+        font-size: 16px;
+    }
+
+    .response-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .chat-wrapper {
+        padding: 18px;
+    }
+
+    .greeting {
+        font-size: 20px;
+    }
+
+    .big-question {
+        font-size: 20px;
+    }
+
+    .question-text {
+        font-size: 14px;
+    }
+
+    .buttons-container {
+        gap: 8px;
+        margin: 25px 0;
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .btn-yes {
+        min-width: 110px;
+    }
+
+    .btn-no {
+        min-width: 90px;
+    }
+
+    .heart-emoji {
+        font-size: 22px;
+    }
+
+    .persuasion-text {
+        font-size: 14px;
+    }
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-in;
+}
+
+.chat-wrapper {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 245, 247, 0.15) 0%,
+        rgba(255, 220, 235, 0.12) 100%
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 30px;
+    box-shadow: 
+        0 20px 60px rgba(217, 30, 99, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 50px rgba(255, 105, 180, 0.15);
+    padding: 40px;
+    max-width: 550px;
+    width: 100%;
+    animation: slideUp 0.7s ease-out;
+    border: 1.5px solid rgba(255, 182, 193, 0.3);
+}
+
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.15);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-8px) rotate(-2deg);
+    }
+    75% {
+        transform: translateX(8px) rotate(2deg);
+    }
+}
+
+@keyframes grow {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.3);
+    }
+}
+
+@keyframes bounce-down {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(500px) rotate(720deg);
+    }
+}
+
+@keyframes glow-pink {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+    }
+}
+
+/* ============================================
+   MENSAJE DE CHAT
+   ============================================ */
+
+.message-box {
+    background: linear-gradient(135deg, #FFE4E1 0%, #FFB6D9 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 35px;
+    animation: slideUp 0.8s ease-out 0.1s backwards;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+}
+
+.greeting {
+    font-size: 32px;
+    font-weight: bold;
+    color: #8B0040;
+    margin-bottom: 15px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.heart-emoji {
+    animation: heartBeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    font-size: 28px;
+}
+
+.sender {
+    font-size: 16px;
+    color: #A21E61;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.question-text {
+    font-size: 18px;
+    color: #6B0040;
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ============================================
+   PREGUNTA PRINCIPAL
+   ============================================ */
+
+.main-question {
+    text-align: center;
+    margin: 35px 0;
+    animation: slideUp 0.8s ease-out 0.2s backwards;
+}
+
+.big-question {
+    font-size: 32px;
+    color: #FFD1DC;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 45px 0;
+    animation: slideUp 0.8s ease-out 0.3s backwards;
+    position: relative;
+    min-height: 70px;
+}
+
+.btn {
+    padding: 18px 32px;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: visible;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+    transform: translateY(-2px);
+}
+
+/* BOTÓN SÍ */
+.btn-yes {
+    background: linear-gradient(135deg, #FF1493, #D91E63);
+    color: white;
+    min-width: 160px;
+    animation: glow-pink 2s ease-in-out infinite;
+}
+
+.btn-yes:hover {
+    background: linear-gradient(135deg, #FF3DAE, #E51A71);
+    transform: translateY(-4px) scale(1.05);
+}
+
+.btn-yes.growing {
+    animation: grow 0.5s ease-out forwards;
+}
+
+.btn-yes.super-growing {
+    animation: grow 0.4s ease-out forwards;
+    font-size: 20px;
+    padding: 25px 40px;
+    min-width: 200px;
+}
+
+.btn-yes.mega-growing {
+    animation: grow 0.3s ease-out forwards;
+    font-size: 24px;
+    padding: 30px 50px;
+    min-width: 240px;
+}
+
+.btn-yes.dancing {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.btn-yes.active {
+    animation: heartBeat 0.6s ease-out;
+}
+
+/* BOTÓN NO */
+.btn-no {
+    background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+    color: var(--text-color);
+    border: 3px solid #FF69B4;
+    min-width: 140px;
+}
+
+.btn-no:hover {
+    background: linear-gradient(135deg, #FFFFFF, #FFF5F7);
+    border-color: #D91E63;
+    transform: translateY(-4px);
+}
+
+.btn-no:active {
+    transform: translateY(-2px);
+}
+
+.btn-no.hiding {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.btn-no.shaking {
+    animation: shake 0.4s ease-in-out;
+}
+
+.btn-no.running {
+    animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(150px);
+    }
+}
+
+/* ============================================
+   MENSAJES DE PERSUASIÓN
+   ============================================ */
+
+.persuasion-messages {
+    background: linear-gradient(135deg, #FFF5F7, #FFEBEF);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    border-left: 5px solid #FF1493;
+    animation: slideUp 0.4s ease-out;
+    text-align: center;
+}
+
+.persuasion-text {
+    font-size: 18px;
+    color: #D91E63;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.6;
+    animation: bounce-down 1s ease-in-out infinite;
+}
+
+/* ============================================
+   TEXTO DE RESPUESTA
+   ============================================ */
+
+.response-text {
+    text-align: center;
+    font-size: 20px;
+    color: var(--success-color);
+    margin-top: 30px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-out;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+.response-text.success {
+    color: #FF1493;
+    animation: heartBeat 0.6s ease-out;
+}
+
+/* ============================================
+   CONFETTI
+   ============================================ */
+
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #FF1493;
+    border-radius: 50%;
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+.confetti.pink {
+    background: #FF69B4;
+}
+
+.confetti.red {
+    background: #FF0000;
+}
+
+.confetti.white {
+    background: #FFFFFF;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 105, 180, 0.3);
+    font-size: 16px;
+    color: #D91E63;
+    font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 600px) {
+    .chat-wrapper {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .greeting {
+        font-size: 24px;
+    }
+
+    .big-question {
+        font-size: 24px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    .buttons-container {
+        gap: 10px;
+        margin: 30px 0;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        font-size: 16px;
+        min-width: auto;
+    }
+
+    .btn-yes {
+        min-width: 130px;
+    }
+
+    .btn-no {
+        min-width: 110px;
+    }
+
+    .btn-yes.super-growing {
+        min-width: 160px;
+        font-size: 18px;
+        padding: 20px 30px;
+    }
+
+    .btn-yes.mega-growing {
+        min-width: 180px;
+        font-size: 20px;
+        padding: 24px 36px;
+    }
+
+    .persuasion-text {
+        font-size: 16px;
+    }
+
+    .response-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .chat-wrapper {
+        padding: 18px;
+    }
+
+    .greeting {
+        font-size: 20px;
+    }
+
+    .big-question {
+        font-size: 20px;
+    }
+
+    .question-text {
+        font-size: 14px;
+    }
+
+    .buttons-container {
+        gap: 8px;
+        margin: 25px 0;
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .btn-yes {
+        min-width: 110px;
+    }
+
+    .btn-no {
+        min-width: 90px;
+    }
+
+    .heart-emoji {
+        font-size: 22px;
+    }
+
+    .persuasion-text {
+        font-size: 14px;
+    }
+}
